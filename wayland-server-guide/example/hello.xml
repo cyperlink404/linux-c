@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<protocol name="hello">
+  <interface name="hello" version="1">
+    <request name="greet">
+      <arg name="name" type="string"/>
+    </request>
+    <event name="greeting">
+      <arg name="message" type="string"/>
+    </event>
+  </interface>
+</protocol>
