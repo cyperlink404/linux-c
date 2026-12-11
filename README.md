@@ -4,6 +4,8 @@
 
 C 篇用 Linux x86-64 + GCC 16 + glibc 验证；Zig 补充篇用 Zig 0.17.1 验证。C 示例尽量只依赖 POSIX 接口，Zig 示例使用 0.17 的 `std.Io` 体系。
 
+如果你觉得逐章 API 讲解太基础，可以直接从[应用剖析](case-studies/README.md)开始：nginx、Redis、SQLite 的真实架构与关键代码路径。
+
 ## 学习路线
 
 | 章 | 主题 | 你会写出的程序 |
@@ -60,6 +62,18 @@ zig build
 ./zig-out/bin/hello
 ./zig-out/bin/echo_server 9000
 ```
+
+## 应用剖析
+
+[`case-studies/`](case-studies/README.md) 不再逐个解释 API，而是选真实项目按“架构 → 关键代码路径 → 设计取舍”分析：
+
+| 案例 | 主题 |
+|------|------|
+| [nginx](case-studies/01-nginx.md) | master/worker、epoll、非阻塞、内存池、优雅退出 |
+| [Redis](case-studies/02-redis.md) | 单线程 reactor、输出缓冲、beforeSleep、fork 持久化 |
+| [SQLite](case-studies/03-sqlite.md) | 页缓存、journal/WAL、POSIX 锁、fsync、短写 |
+
+每个案例都标注了源码版本、关键函数位置，并附有自己验证和练习。
 
 ## 附加资料：Wayland 中文文档
 
@@ -118,6 +132,10 @@ gcc -std=gnu11 -D_GNU_SOURCE -Wall -Wextra -g \
 │   ├── 01-basics.md
 │   ├── ...
 │   └── examples/
+├── case-studies/          # 真实项目应用剖析
+│   ├── 01-nginx.md
+│   ├── 02-redis.md
+│   └── 03-sqlite.md
 ├── wayland-server-guide/  # libwayland-server 源码导读
 │   ├── 01-project-map.md
 │   ├── ...
