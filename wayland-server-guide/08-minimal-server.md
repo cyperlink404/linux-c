@@ -1,6 +1,6 @@
 # 第 8 章 · 最小 server 实战
 
-> [← 上一章](07-lifecycle-shm.md) · [返回目录](README.md)
+> [← 上一章](07-lifecycle-shm.md) · [返回目录](README.md) · [下一章：event loop 设计理念 →](09-event-loop-design.md)
 
 前面七章拆开了 `libwayland-server` 的内部。这一章把它们拼起来：定义一个自己的协议，用 `wayland-scanner` 生成代码，写一个最小 server 和 client，并实际跑通。
 

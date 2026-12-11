@@ -19,6 +19,8 @@ git clone --branch 1.26.0 --depth 1 \
 cd wayland
 ```
 
+本仓库同时带了一份只读快照：[`vendor/wayland-1.26.0/`](../vendor/wayland-1.26.0/)，无需联网即可对照源码。
+
 ## 先建立正确的心智模型
 
 `libwayland-server` **不是**一个显示服务器，也不是合成器。它只负责：
@@ -43,8 +45,9 @@ cd wayland
 | [06](06-wire-closure.md) | wire format 与 closure | `connection.c`、`wayland-private.h` |
 | [07](07-lifecycle-shm.md) | 生命周期、信号与 shm | `wayland-server.c`、`wayland-shm.c` |
 | [08](08-minimal-server.md) | 用 scanner 写一个最小 server | `example/` |
+| [09](09-event-loop-design.md) | event loop 的设计理念 | `event-loop.c` 的设计取舍 |
 
-建议顺序阅读。第 2–7 章每章末尾都有“读代码练习”，第 8 章把前面所有东西串起来。
+建议顺序阅读。第 2–7 章每章末尾都有“读代码练习”，第 8 章把前面所有东西串起来，第 9 章从设计取舍角度总结 event loop。
 
 ## 代码优先的约定
 

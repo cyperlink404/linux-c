@@ -216,3 +216,5 @@ strace -e trace=epoll_create1,epoll_ctl,epoll_wait,timerfd_create,eventfd2 ./ser
 ---
 
 下一章：一个客户端连上来后，libwayland 如何从 socket 字节流中解析出对象 ID、opcode 和参数，并调用到你的 `wl_resource` 实现？
+
+> 这一章讲“怎么实现”，第 9 章会从设计取舍角度总结 event loop：单线程 reactor、水平触发、timerfd + 堆、signalfd、延迟销毁和背压。

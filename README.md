@@ -39,7 +39,9 @@
 
 ## Wayland Server 源码导读
 
-[`wayland-server-guide/`](wayland-server-guide/README.md) 是一套面向新手的 `libwayland-server` 源码阅读教程，采用“先代码、后解析”的形式，覆盖 `wl_display`、事件循环、客户端连接、global/resource、wire format/closure、生命周期/shm，最后用一个可运行的 hello server/client 串起完整调用链。
+[`wayland-server-guide/`](wayland-server-guide/README.md) 是一套面向新手的 `libwayland-server` 源码阅读教程，采用“先代码、后解析”的形式，覆盖 `wl_display`、事件循环、客户端连接、global/resource、wire format/closure、生命周期/shm，最后用一个可运行的 hello server/client 串起完整调用链；另有 [event loop 设计理念](wayland-server-guide/09-event-loop-design.md)。
+
+Wayland 1.26.0 的完整源码快照放在 [`vendor/wayland-1.26.0/`](vendor/wayland-1.26.0/)（MIT，来源与构建说明见 [`vendor/README.md`](vendor/README.md)）。
 
 ```sh
 cd wayland-server-guide/example
@@ -83,10 +85,13 @@ gcc -std=gnu11 -D_GNU_SOURCE -Wall -Wextra -g \
 │   ├── book/
 │   ├── html/
 │   └── protocol/
-└── wayland-server-guide/  # libwayland-server 源码导读
-    ├── 01-project-map.md
-    ├── ...
-    └── example/
+├── wayland-server-guide/  # libwayland-server 源码导读
+│   ├── 01-project-map.md
+│   ├── ...
+│   ├── 09-event-loop-design.md
+│   └── example/
+└── vendor/                # 上游源码快照
+    └── wayland-1.26.0/
 ```
 
 ## 约定
