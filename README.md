@@ -75,6 +75,23 @@ zig build
 
 每个案例都标注了源码版本、关键函数位置，并附有自己验证和练习。
 
+## C 文件系统库（Zig 实现）
+
+[`cfs/`](cfs/README.md) 是一个用 Zig 实现、通过 C ABI 暴露的跨平台文件操作库：
+
+- 文件读/写/追加/复制/重命名/删除；
+- 目录创建、递归创建、目录迭代；
+- 统一错误码 + 线程局部错误消息；
+- 静态库/动态库 + 手写 `cfs.h`，C/C++ 可直接链接；
+- 已在本机 Linux 测试，并用 Zig 交叉编译出 Windows x86-64 和 macOS ARM64 产物。
+
+```sh
+cd cfs
+zig build -Doptimize=ReleaseSafe
+zig cc -I include tests/test_c.c zig-out/lib/libcfs.a -o /tmp/cfs_test
+/tmp/cfs_test
+```
+
 ## 附加资料：Wayland 中文文档
 
 [`wayland-zh/`](wayland-zh/README.md) 收录了 Wayland 官方文档的中文翻译，包括官方当前 mdbook 的 9 篇正文（另有目录）、核心协议规范（23 个接口），以及旧版 `/docs/html/` 的 Server API 附录；Client API 附录暂无中文翻译。对应关系、翻译来源与许可证见 [`wayland-zh/README.md`](wayland-zh/README.md)。
@@ -136,6 +153,10 @@ gcc -std=gnu11 -D_GNU_SOURCE -Wall -Wextra -g \
 │   ├── 01-nginx.md
 │   ├── 02-redis.md
 │   └── 03-sqlite.md
+├── cfs/                   # Zig 实现的 C 跨平台文件库
+│   ├── include/cfs.h
+│   ├── src/cfs.zig
+│   └── tests/test_c.c
 ├── wayland-server-guide/  # libwayland-server 源码导读
 │   ├── 01-project-map.md
 │   ├── ...
