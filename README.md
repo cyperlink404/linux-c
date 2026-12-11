@@ -4,7 +4,7 @@
 
 C 篇用 Linux x86-64 + GCC 16 + glibc 验证；Zig 补充篇用 Zig 0.17.1 验证。C 示例尽量只依赖 POSIX 接口，Zig 示例使用 0.17 的 `std.Io` 体系。
 
-如果你觉得逐章 API 讲解太基础，可以直接从[应用剖析](case-studies/README.md)开始：nginx、Redis、SQLite 的真实架构与关键代码路径。
+如果你觉得逐章 API 讲解太基础，可以直接从[系统调用组合设计](combinations/README.md)开始：它讲的是 `epoll + fcntl`、`pipe + dup2 + fork + exec` 这类必须一起用的系统调用组合。
 
 ## 学习路线
 
@@ -63,9 +63,24 @@ zig build
 ./zig-out/bin/echo_server 9000
 ```
 
-## 应用剖析
+## 系统调用组合设计
 
-[`case-studies/`](case-studies/README.md) 不再逐个解释 API，而是选真实项目按“架构 → 关键代码路径 → 设计取舍”分析：
+[`combinations/`](combinations/README.md) 专门分析“多个系统调用必须一起用”的设计模式，按“问题 → API 拼图 → 代码骨架 → 交互坑 → 练习”组织：
+
+| 模式 | 核心组合 | 解决的问题 |
+|------|----------|------------|
+| [01](combinations/01-epoll-fcntl.md) | `fcntl(O_NONBLOCK)` + `accept4` + `epoll` | 非阻塞事件循环 |
+| [02](combinations/02-pipe-fork-exec.md) | `pipe` + `dup2` + `fork` + `exec` + `waitpid` | 管道、重定向、子进程 |
+| [03](combinations/03-signalfd-timerfd-eventfd.md) | `signalfd` + `timerfd` + `eventfd` + `epoll` | 统一事件循环、优雅退出 |
+| [04](combinations/04-locks-fsync-rename.md) | `fcntl` 锁 + `fsync` + `rename` + `mmap` | 原子持久化更新 |
+| [05](combinations/05-shm-semaphore.md) | `shm_open` + `ftruncate` + `mmap` + `sem_open` | 跨进程共享内存 |
+| [06](combinations/06-pidfd-epoll.md) | `pidfd_open` + `epoll` + `waitpid` | 子进程管理与 PID 复用 |
+| [07](combinations/07-sendfile-splice-epoll.md) | `sendfile`/`splice` + 非阻塞 + `EPOLLOUT` | 零拷贝与背压 |
+| [08](combinations/08-inotify-epoll.md) | `inotify` + `epoll` + `fcntl` | 文件事件接入事件循环 |
+
+## 附加：真实项目剖析（可选）
+
+[`case-studies/`](case-studies/README.md) 是额外的项目级案例，不是组合设计主线；适合在读完组合篇后看真实项目怎么落地：
 
 | 案例 | 主题 |
 |------|------|
@@ -149,10 +164,14 @@ gcc -std=gnu11 -D_GNU_SOURCE -Wall -Wextra -g \
 │   ├── 01-basics.md
 │   ├── ...
 │   └── examples/
-├── case-studies/          # 真实项目应用剖析
+├── case-studies/          # 附加：真实项目剖析（可选）
 │   ├── 01-nginx.md
 │   ├── 02-redis.md
 │   └── 03-sqlite.md
+├── combinations/          # 系统调用组合设计
+│   ├── 01-epoll-fcntl.md
+│   ├── ...
+│   └── 08-inotify-epoll.md
 ├── cfs/                   # Zig 实现的 C 跨平台文件库
 │   ├── include/cfs.h
 │   ├── src/cfs.zig
