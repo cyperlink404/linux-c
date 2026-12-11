@@ -1,8 +1,8 @@
-# C Linux 系统编程实战教程
+# Linux 系统编程实战教程（C + Zig）
 
 这套教程面向已经会写 C（变量、循环、函数、指针、结构体）但还没系统接触过 Linux 系统编程的读者。目标不是罗列 API，而是让你理解 **文件描述符、进程、信号、管道、共享内存、线程、socket、虚拟内存** 这些概念如何拼成真实程序，最后亲手写一个迷你 shell。
 
-所有示例都在 Linux x86-64 + GCC 16 + glibc 上编译验证过，代码尽量只依赖 POSIX 接口。
+C 篇用 Linux x86-64 + GCC 16 + glibc 验证；Zig 补充篇用 Zig 0.17.1 验证。C 示例尽量只依赖 POSIX 接口，Zig 示例使用 0.17 的 `std.Io` 体系。
 
 ## 学习路线
 
@@ -38,6 +38,28 @@
 | 篇 | 主题 | 示例 |
 |----|------|------|
 | [17](docs/17-fcntl.md) | `fcntl`：fd 标志、文件锁、异步通知、管道容量 | `fd_flags`、`lock_file`、`pipe_size` |
+
+## Zig 系统编程（补充篇）
+
+[`zig/`](zig/README.md) 用 Zig 0.17.1 重写系统编程核心主题，和 C 篇并行学习：
+
+| 章 | 主题 | 示例 |
+|----|------|------|
+| [01](zig/01-basics.md) | `main(init)`、`std.Io`、错误处理、allocator、`build.zig` | `hello` |
+| [02](zig/02-file-io.md) | `std.Io.File`、Reader/Writer、stat | `cat`、`copy`、`stat` |
+| [03](zig/03-process-signals.md) | `std.process.Child`、管道、`sigaction` | `process`、`pipeline`、`signals` |
+| [04](zig/04-threads.md) | `std.Thread`、`std.Io.Mutex`、条件变量 | `threads` |
+| [05](zig/05-network.md) | `std.Io.net`、TCP echo server/client | `echo_server`、`echo_client` |
+| [06](zig/06-c-to-zig.md) | C 与 Zig 系统编程对照表 | — |
+
+构建 Zig 示例：
+
+```sh
+cd zig/examples
+zig build
+./zig-out/bin/hello
+./zig-out/bin/echo_server 9000
+```
 
 ## 附加资料：Wayland 中文文档
 
@@ -91,6 +113,11 @@ gcc -std=gnu11 -D_GNU_SOURCE -Wall -Wextra -g \
 │   ├── book/
 │   ├── html/
 │   └── protocol/
+├── zig/                   # Zig 系统编程补充篇
+│   ├── README.md
+│   ├── 01-basics.md
+│   ├── ...
+│   └── examples/
 ├── wayland-server-guide/  # libwayland-server 源码导读
 │   ├── 01-project-map.md
 │   ├── ...
