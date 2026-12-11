@@ -214,6 +214,8 @@ fcntl(fd, F_SETFD, FD_CLOEXEC);                /* 设置 close-on-exec */
 
 `O_APPEND` 的原子性很重要：多个进程同时往日志文件追加时，`lseek(fd, 0, SEEK_END)` 再 `write` 存在竞态，`O_APPEND` 由内核保证“定位 + 写”原子完成。
 
+`fcntl` 的命令远不止这两个：`FD_CLOEXEC`、`F_DUPFD_CLOEXEC`、POSIX/OFD 文件锁、`O_ASYNC`、`F_SETPIPE_SZ` 等都在这一族接口里。完整专题见[第 17 章](17-fcntl.md)。
+
 ## 2.7 缓冲：write 与 printf 的差别
 
 `write` 直接进内核；`printf/fwrite` 先写入 `FILE` 的缓冲区：

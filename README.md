@@ -33,6 +33,12 @@
 | [15](docs/15-event-notification.md) | `signalfd`、`timerfd`、`eventfd`、epoll | 可优雅退出的 epoll echo 服务器 |
 | [16](docs/16-memory-performance.md) | 缺页、THP、malloc 内部、perf/eBPF | 缺页观察器、malloc 统计 |
 
+## 专题
+
+| 篇 | 主题 | 示例 |
+|----|------|------|
+| [17](docs/17-fcntl.md) | `fcntl`：fd 标志、文件锁、异步通知、管道容量 | `fd_flags`、`lock_file`、`pipe_size` |
+
 ## 附加资料：Wayland 中文文档
 
 [`wayland-zh/`](wayland-zh/README.md) 收录了 Wayland 官方文档的中文翻译，包括官方当前 mdbook 的 9 篇正文（另有目录）、核心协议规范（23 个接口），以及旧版 `/docs/html/` 的 Server API 附录；Client API 附录暂无中文翻译。对应关系、翻译来源与许可证见 [`wayland-zh/README.md`](wayland-zh/README.md)。
