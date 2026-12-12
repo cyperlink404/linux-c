@@ -91,3 +91,5 @@ WAYLAND_DISPLAY=wayland-0 ./list_globals
 - 一个请求在客户端是 `wl_proxy_marshal_*`，在服务端变成 `wl_resource` 的 `implementation[opcode]`。
 
 读完两边，再看 `wayland-scanner` 生成代码，就能把“协议 XML → C 函数 → socket 字节 → 回调”整条链路串起来。
+
+横跨 client/server 的基础问题（`wl_map`、ring buffer mask、`wl_resource` 兼容层、阅读顺序）整理在 [`wayland-notes/`](../wayland-notes/README.md)。

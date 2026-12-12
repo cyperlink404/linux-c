@@ -136,6 +136,10 @@ WAYLAND_DISPLAY=wayland-0 ./list_globals
 
 它可以直接连接上面的 hello server 练手。
 
+## Wayland 源码基础笔记
+
+[`wayland-notes/`](wayland-notes/README.md) 汇总了几个横跨 client/server 的基础问题：推荐阅读顺序、`wl_map` 对象表、环形缓冲区的 mask、`wl_resource` 的废弃兼容字段，以及一条消息从客户端到服务端的完整路径。
+
 ## 构建与运行
 
 ```sh
@@ -197,6 +201,8 @@ gcc -std=gnu11 -D_GNU_SOURCE -Wall -Wextra -g \
 │   ├── 01-project-map.md
 │   ├── ...
 │   └── example/
+├── wayland-notes/         # 源码基础笔记
+│   └── README.md
 └── vendor/                # 上游源码快照
     └── wayland-1.26.0/
         ├── src/

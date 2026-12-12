@@ -66,7 +66,7 @@ cd wayland
 
 源码片段来自 Wayland 1.26.0，为控制篇幅可能省略错误分支、断言和注释，并用 `/* ... */` 标注。需要完整上下文时，请按标注的文件与行号打开源码。
 
-配套客户端导读： [`wayland-client-guide/`](../wayland-client-guide/README.md)。
+配套客户端导读： [`wayland-client-guide/`](../wayland-client-guide/README.md)。横跨两端的基础问题整理在 [`wayland-notes/`](../wayland-notes/README.md)。
 
 ## 最小示例
 
