@@ -19,7 +19,7 @@ git clone --branch 1.26.0 --depth 1 \
 cd wayland
 ```
 
-本仓库同时带了一份只读快照：[`vendor/wayland-1.26.0/`](../vendor/wayland-1.26.0/)，无需联网即可对照源码。
+本仓库同时带了一份只读快照：[`vendor/wayland-1.26.0/`](../vendor/wayland-1.26.0/)，无需联网即可对照源码；[`generated/`](../vendor/wayland-1.26.0/generated/) 里还有 scanner 生成的核心协议代码。
 
 ## 先建立正确的心智模型
 

@@ -18,7 +18,7 @@ git clone --branch 1.26.0 --depth 1 \
     https://gitlab.freedesktop.org/wayland/wayland.git
 ```
 
-本仓库已有只读快照：[`vendor/wayland-1.26.0/`](../vendor/wayland-1.26.0/)。
+本仓库已有只读快照：[`vendor/wayland-1.26.0/`](../vendor/wayland-1.26.0/)，其中的 [`generated/`](../vendor/wayland-1.26.0/generated/) 已包含 scanner 生成的核心协议头文件和 `wayland-protocol.c`，无需先构建 Wayland。
 
 ## 先建立心智模型
 

@@ -75,13 +75,19 @@ int fd = wl_display_get_fd(display);
 
 ### 3. 生成代码也参与链接
 
-`wayland_client_protocol_core_h`、`wayland_client_protocol_h`、`wayland_protocol_c` 是 scanner 根据 `protocol/wayland.xml` 生成的：
+`wayland_client_protocol_core_h`、`wayland_client_protocol_h`、`wayland_protocol_c` 是 scanner 根据 `protocol/wayland.xml` 生成的。本仓库快照已经把生成结果放在 [`vendor/wayland-1.26.0/generated/`](../vendor/wayland-1.26.0/generated/)：
+
+| 文件 | 内容 |
+|------|------|
+| [`wayland-client-protocol.h`](../vendor/wayland-1.26.0/generated/wayland-client-protocol.h) | 类型安全 wrapper、listener 结构、接口声明 |
+| [`wayland-client-protocol-core.h`](../vendor/wayland-1.26.0/generated/wayland-client-protocol-core.h) | 同上，但 include `wayland-client-core.h`，供库内部使用 |
+| [`wayland-protocol.c`](../vendor/wayland-1.26.0/generated/wayland-protocol.c) | `wl_*_interface` 元数据（方法/事件签名） |
 
 - 头文件提供 `wl_display_interface`、`wl_registry_interface` 等；
 - `wayland-protocol.c` 提供接口元数据（方法/事件签名）；
 - 生成的 inline wrapper（如 `wl_display_get_registry()`）调用 `wl_proxy_marshal_flags()`。
 
-你写的每个 `wl_surface_attach()` 最终都是这些生成的 inline 函数 + `wl_proxy`。
+你写的每个 `wl_surface_attach()` 最终都是这些生成的 inline 函数 + `wl_proxy`。生成文件的来源和重新生成命令见 [`vendor/README.md`](../vendor/README.md#生成的协议代码)。
 
 ### 4. 依赖
 
@@ -106,6 +112,12 @@ wayland/
 │   ├── wayland-util.c
 │   ├── wayland-private.h
 │   └── scanner.c
+├── generated/                  # 本仓库附带的 scanner 产物
+│   ├── wayland-client-protocol.h
+│   ├── wayland-client-protocol-core.h
+│   ├── wayland-server-protocol.h
+│   ├── wayland-server-protocol-core.h
+│   └── wayland-protocol.c
 ├── tests/
 └── doc/
 ```
@@ -133,7 +145,7 @@ gdb --args ./your-client
 
 1. 对比 `src/meson.build` 中 client/server 的源文件列表，解释为什么 client 没有 `event-loop.c`。
 2. 用 `nm -D /usr/lib*/libwayland-client.so.0 | head` 看导出符号。
-3. 用 `wayland-scanner client-header` 生成一个自定义协议的客户端头，找到生成的 inline wrapper。
+3. 打开 [`generated/wayland-client-protocol.h`](../vendor/wayland-1.26.0/generated/wayland-client-protocol.h)，找到 `wl_display_get_registry()` 的 inline wrapper；再用 `wayland-scanner client-header` 生成一个自定义协议的客户端头作对比。
 4. 阅读 `wayland-client-core.h`，找出所有 `wl_display_*`、`wl_proxy_*`、`wl_event_queue_*` 函数。
 
 ---

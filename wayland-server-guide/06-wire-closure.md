@@ -152,6 +152,8 @@ const struct wl_interface hello_interface = {
 };
 ```
 
+核心协议里同样的结构可以直接在 [`generated/wayland-protocol.c`](../vendor/wayland-1.26.0/generated/wayland-protocol.c) 里看：`wl_registry_requests`、`wl_registry_events` 和 `wl_registry_interface` 在 170–183 行。`wayland-protocol.c` 由 `wayland-scanner public-code` 生成，client 和 server 链接的是同一份接口元数据。
+
 `wl_message.signature` 用字符表示参数类型：
 
 | 字符 | 类型 |
@@ -235,6 +237,7 @@ void my_dispatcher(const void *implementation, void *target,
 ```sh
 WAYLAND_DEBUG=server ./server
 strace -f -e trace=sendmsg,recvmsg,read,write ./server
+sed -n '170,183p' vendor/wayland-1.26.0/generated/wayland-protocol.c
 ```
 
 用 gdb 在 `wl_connection_demarshal` 和 `wl_closure_invoke` 下断点，观察 `message->name`、`signature`、`closure->args`。

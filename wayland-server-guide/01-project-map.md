@@ -80,6 +80,16 @@ wayland_private = static_library(
 - `wayland-protocol.c` 提供这些接口的元数据（方法/事件签名、参数类型），运行时的 marshalling 依赖它；
 - 你的合成器通常还会用同一套 scanner 为自己定义的 XML 生成额外代码。
 
+本仓库快照已经把生成结果放在 [`vendor/wayland-1.26.0/generated/`](../vendor/wayland-1.26.0/generated/)：
+
+| 文件 | 内容 |
+|------|------|
+| [`wayland-server-protocol.h`](../vendor/wayland-1.26.0/generated/wayland-server-protocol.h) | 服务端 request 实现结构、事件发送 wrapper、since 版本宏 |
+| [`wayland-server-protocol-core.h`](../vendor/wayland-1.26.0/generated/wayland-server-protocol-core.h) | 同上，但 include `wayland-server-core.h`，供库内部使用 |
+| [`wayland-protocol.c`](../vendor/wayland-1.26.0/generated/wayland-protocol.c) | `wl_*_interface` 元数据，client/server 共享 |
+
+生成文件的来源和重新生成命令见 [`vendor/README.md`](../vendor/README.md#生成的协议代码)。
+
 ### 4. 依赖项的含义
 
 | 依赖 | 用途 |
@@ -113,6 +123,12 @@ wayland/
 │   ├── wayland-util.c
 │   ├── scanner.c          # wayland-scanner 实现
 │   └── meson.build
+├── generated/             # 本仓库附带的 scanner 产物
+│   ├── wayland-server-protocol.h
+│   ├── wayland-server-protocol-core.h
+│   ├── wayland-client-protocol.h
+│   ├── wayland-client-protocol-core.h
+│   └── wayland-protocol.c
 ├── tests/                 # 大量行为测试，读不懂实现时很有用
 └── doc/
 ```
@@ -140,7 +156,7 @@ WAYLAND_DEBUG=server ./your-server
 
 1. 打开 `src/meson.build`，找出 `libwayland-server` 和 `libwayland-client` 的源码差异。为什么 `event-loop.c` 只在 server 里？
 2. 用 `nm -D /usr/lib*/libwayland-server.so.0 | head` 看导出的符号，对照 `wayland-server-core.h`。
-3. 找到 `wayland-scanner` 的 `server-header` 和 `private-code` 两种输出模式，说明它们分别生成什么。
+3. 打开 [`generated/wayland-server-protocol.h`](../vendor/wayland-1.26.0/generated/wayland-server-protocol.h)，找到 `struct wl_registry_interface` 和 `wl_registry_send_global()`；再对比 `wayland-scanner` 的 `server-header` 与 `private-code` 两种输出模式。
 
 ---
 

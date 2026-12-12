@@ -2,7 +2,7 @@
 
 > [← 上一章](04-event-queue-dispatch.md) · [返回目录](README.md) · [下一章：监听器与 closure →](06-events-listener-closure.md)
 
-本章源码：生成头文件 `wayland-client-protocol.h`（`wl_display_get_registry()` 约 1120 行；`wl_registry_add_listener()` 约 1176 行；`wl_registry_bind()` 约 1233 行）；`protocol/wayland.xml`。
+本章源码：[`generated/wayland-client-protocol.h`](../vendor/wayland-1.26.0/generated/wayland-client-protocol.h)（`wl_display_get_registry()` 约 1120 行；`wl_registry_add_listener()` 约 1176 行；`wl_registry_bind()` 约 1233 行）、[`generated/wayland-protocol.c`](../vendor/wayland-1.26.0/generated/wayland-protocol.c)（`wl_registry_interface` 约 179 行）和 `protocol/wayland.xml`。
 
 ## 先看代码
 
@@ -134,7 +134,28 @@ global 可能消失：
 - `wl_registry_bind()`；
 - `wl_registry_destroy()`/`set_user_data()` 等。
 
-`private-code` 生成接口元数据和方法/事件签名，必须和客户端一起链接。
+`private-code`（核心协议用 `public-code`）生成接口元数据和方法/事件签名，必须和客户端一起链接。
+
+本仓库快照的生成结果可以直接打开对照：[`generated/wayland-client-protocol.h`](../vendor/wayland-1.26.0/generated/wayland-client-protocol.h)、[`generated/wayland-protocol.c`](../vendor/wayland-1.26.0/generated/wayland-protocol.c)。例如 `wl_registry_interface` 的定义：
+
+```c
+static const struct wl_message wl_registry_requests[] = {
+    { "bind", "usun", wayland_types + 0 },
+};
+
+static const struct wl_message wl_registry_events[] = {
+    { "global", "usu", wayland_types + 0 },
+    { "global_remove", "u", wayland_types + 0 },
+};
+
+WL_EXPORT const struct wl_interface wl_registry_interface = {
+    "wl_registry", 1,
+    1, wl_registry_requests,
+    2, wl_registry_events,
+};
+```
+
+这就是运行时的“协议字典”：`wl_proxy_marshal_flags()` 用 `methods[opcode].signature` 编码请求，`wl_closure_invoke()` 用 `events[opcode].signature` 找到 listener 并调用。`wayland-client-protocol.h` 与 `wayland-client-protocol-core.h` 内容相同，只有开头 include 不同；前者面向应用，后者供库内部使用。
 
 ### 7. 自定义协议
 

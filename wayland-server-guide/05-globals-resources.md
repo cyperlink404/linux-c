@@ -164,6 +164,8 @@ wl_resource_create(struct wl_client *client,
 wl_registry.global(name, interface, version)
 ```
 
+这些事件和请求都不是手写的：发送函数 `wl_registry_send_global()` 由 scanner 生成在 [`generated/wayland-server-protocol.h`](../vendor/wayland-1.26.0/generated/wayland-server-protocol.h)（约 1125 行），`wl_registry_interface` 的签名元数据在 [`generated/wayland-protocol.c`](../vendor/wayland-1.26.0/generated/wayland-protocol.c)（约 179 行）。
+
 客户端拿到 `name` 后，用 `wl_registry.bind(name, interface, version, new_id)` 绑定。服务端 `registry_bind()` 校验：
 
 - global 是否存在；
