@@ -124,6 +124,18 @@ make
 # 另开终端：WAYLAND_DISPLAY=wayland-0 ./client
 ```
 
+## Wayland Client 源码导读
+
+[`wayland-client-guide/`](wayland-client-guide/README.md) 是 `libwayland-client` 的对应导读，覆盖 `wl_display` 连接、`wl_proxy`/对象 ID、事件队列与多线程读取、registry/scanner、listener/closure、`wl_shm` buffer，以及如何把 Wayland fd 接进自己的 `poll`/`epoll`。
+
+```sh
+cd wayland-client-guide/example
+make
+WAYLAND_DISPLAY=wayland-0 ./list_globals
+```
+
+它可以直接连接上面的 hello server 练手。
+
 ## 构建与运行
 
 ```sh
@@ -180,6 +192,10 @@ gcc -std=gnu11 -D_GNU_SOURCE -Wall -Wextra -g \
 │   ├── 01-project-map.md
 │   ├── ...
 │   ├── 09-event-loop-design.md
+│   └── example/
+├── wayland-client-guide/  # libwayland-client 源码导读
+│   ├── 01-project-map.md
+│   ├── ...
 │   └── example/
 └── vendor/                # 上游源码快照
     └── wayland-1.26.0/

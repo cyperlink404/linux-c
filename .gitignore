@@ -5,3 +5,4 @@ core
 .zig-cache/
 zig-cache/
 zig-out/
+wayland-client-guide/example/list_globals
